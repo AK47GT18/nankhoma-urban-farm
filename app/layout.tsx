@@ -25,6 +25,11 @@ export const metadata: Metadata = {
     default: "Nankhoma Urban Farm | Family Leisure & Outdoor Recreation in Lilongwe",
     template: "%s | Nankhoma Urban Farm",
   },
+  icons: {
+    icon: "/logo.jpg",
+    shortcut: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
   description:
     "Discover Nankhoma Urban Farm in Area 49, New Shire, Lilongwe, Malawi. A welcoming family leisure and outdoor recreation destination with swimming, gardens, animal viewing, and event spaces.",
   keywords: [
