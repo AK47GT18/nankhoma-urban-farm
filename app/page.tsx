@@ -28,7 +28,7 @@ export default function HomePage() {
       {/* 1. FULL-BLEED 100VH HERO WITH TRANSPARENT NAVBAR OVERLAY */}
       <section className="relative min-h-screen flex items-end pb-10 lg:pb-14 bg-[#071a11] text-white overflow-hidden pt-28">
         <img
-          src="/images/pool.jpg"
+          src="/images/pool3.jpg"
           alt="Nankhoma Urban Farm outdoor pool and greenery"
           className="absolute inset-0 w-full h-full object-cover scale-105"
         />
