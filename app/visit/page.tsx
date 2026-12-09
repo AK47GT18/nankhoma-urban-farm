@@ -8,7 +8,7 @@ import {
   FiArrowUpRight,
   FiInfo,
 } from "react-icons/fi";
-import { FaInstagram, FaFacebookF } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaTiktok } from "react-icons/fa";
 import { PageHero } from "@/components/PageHero";
 import { FARM_INFO } from "@/data/farmData";
 
@@ -152,6 +152,15 @@ export default function VisitContactPage() {
                   className="w-11 h-11 rounded-full bg-[#0c2b1d] hover:bg-[#13442e] text-[#facc15] flex items-center justify-center transition-colors"
                 >
                   <FaFacebookF className="w-5 h-5" />
+                </a>
+                <a
+                  href={FARM_INFO.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok"
+                  className="w-11 h-11 rounded-full bg-[#0c2b1d] hover:bg-[#13442e] text-[#facc15] flex items-center justify-center transition-colors"
+                >
+                  <FaTiktok className="w-5 h-5" />
                 </a>
               </div>
             </div>

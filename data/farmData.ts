@@ -55,6 +55,7 @@ export const FARM_INFO = {
   category: "Adventure, Leisure & Outdoor Recreation",
   instagram: "https://www.instagram.com/nankhomaurbanfarm/",
   facebook: "https://www.facebook.com/p/Nankhomaurbanfarm-61578575256499/",
+  tiktok: "https://www.tiktok.com/@nankhomaurbanfarm1?_r=1&_t=ZS-9C1modGrRFE",
   youtubeVisit: "https://www.youtube.com/watch?v=flPC2NdKBrE",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Nankhoma+Urban+Farm+Area+49+New+Shire+Lilongwe",

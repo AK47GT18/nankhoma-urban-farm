@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaYoutube, FaTiktok } from "react-icons/fa";
 import { FiMapPin, FiArrowUpRight } from "react-icons/fi";
 import { FARM_INFO } from "@/data/farmData";
 
@@ -48,6 +48,15 @@ export function Footer() {
                 className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#facc15] hover:text-[#071a11] flex items-center justify-center transition-colors"
               >
                 <FaFacebookF className="w-4 h-4" />
+              </a>
+              <a
+                href={FARM_INFO.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#facc15] hover:text-[#071a11] flex items-center justify-center transition-colors"
+              >
+                <FaTiktok className="w-4 h-4" />
               </a>
               <a
                 href={FARM_INFO.youtubeVisit}
