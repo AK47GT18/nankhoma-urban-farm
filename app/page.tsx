@@ -26,7 +26,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col overflow-x-hidden">
       {/* 1. FULL-BLEED 100VH HERO WITH TRANSPARENT NAVBAR OVERLAY */}
-      <section className="relative min-h-screen flex items-end pb-10 lg:pb-14 bg-[#071a11] text-white overflow-hidden pt-28">
+      <section className="relative min-h-screen flex items-end pb-24 lg:pb-14 bg-[#071a11] text-white overflow-hidden pt-28">
         <img
           src="/images/pool3.jpg"
           alt="Nankhoma Urban Farm outdoor pool and greenery"

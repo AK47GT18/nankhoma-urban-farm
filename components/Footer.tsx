@@ -178,9 +178,6 @@ export function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9cb8a5]">
           <p>© 2026 Nankhoma Urban Farm. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link href="/visit" className="hover:text-[#facc15] transition-colors">
-              Plan Your Visit
-            </Link>
             <Link href="/terms" className="hover:text-[#facc15] transition-colors">
               Terms &amp; Conditions
             </Link>
