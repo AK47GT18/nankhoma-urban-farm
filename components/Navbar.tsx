@@ -29,7 +29,9 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        open
+          ? "bg-white text-[#071a11] shadow-md"
+          : scrolled
           ? "bg-[#071a11]/95 backdrop-blur-md shadow-lg border-b border-white/10"
           : "bg-transparent"
       }`}
@@ -40,10 +42,18 @@ export function Navbar() {
             <FaLeaf className="w-5 h-5" />
           </div>
           <div className="leading-tight">
-            <span className="block font-extrabold text-lg tracking-tight text-white">
+            <span
+              className={`block font-extrabold text-lg tracking-tight ${
+                open ? "text-[#071a11]" : "text-white"
+              }`}
+            >
               Nankhoma
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#facc15]">
+            <span
+              className={`block text-[10px] font-semibold uppercase tracking-widest ${
+                open ? "text-[#1b5e3f]" : "text-[#facc15]"
+              }`}
+            >
               Urban Farm
             </span>
           </div>
@@ -83,16 +93,18 @@ export function Navbar() {
             type="button"
             onClick={() => setOpen(!open)}
             aria-label="Toggle navigation menu"
-            className="lg:hidden p-2.5 rounded-xl bg-white/15 text-white hover:bg-white/25"
+            className={`lg:hidden p-2 transition-colors cursor-pointer ${
+              open ? "text-[#071a11]" : "text-white hover:text-[#facc15]"
+            }`}
           >
-            {open ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
+            {open ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu (clean white, seamlessly connected to top nav) */}
       {open && (
-        <div className="lg:hidden bg-[#071a11]/98 backdrop-blur-md border-t border-white/10 px-4 py-4 space-y-1.5">
+        <div className="lg:hidden bg-white border-t border-[#e5ede6] px-4 py-4 space-y-1.5 shadow-xl">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -103,7 +115,7 @@ export function Navbar() {
                 className={`block px-4 py-3 rounded-xl text-sm font-semibold ${
                   active
                     ? "bg-[#facc15] text-[#071a11]"
-                    : "text-white/90 hover:bg-white/10"
+                    : "text-[#071a11] hover:bg-[#f8faf6]"
                 }`}
               >
                 {link.label}
