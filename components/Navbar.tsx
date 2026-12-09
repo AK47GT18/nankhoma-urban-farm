@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
-import { FaLeaf } from "react-icons/fa";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -26,32 +25,34 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isLight = open || scrolled;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        open
-          ? "bg-white text-[#071a11] shadow-md"
-          : scrolled
-          ? "bg-[#071a11]/95 backdrop-blur-md shadow-lg border-b border-white/10"
+        isLight
+          ? "bg-white text-[#071a11] shadow-md border-b border-[#e5ede6]"
           : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-full bg-[#facc15] flex items-center justify-center text-[#071a11] shadow-sm group-hover:scale-105 transition-transform">
-            <FaLeaf className="w-5 h-5" />
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="Nankhoma Urban Farm Logo"
+            className="w-10 h-10 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform"
+          />
           <div className="leading-tight">
             <span
               className={`block font-extrabold text-lg tracking-tight ${
-                open ? "text-[#071a11]" : "text-white"
+                isLight ? "text-[#071a11]" : "text-white"
               }`}
             >
               Nankhoma
             </span>
             <span
               className={`block text-[10px] font-semibold uppercase tracking-widest ${
-                open ? "text-[#1b5e3f]" : "text-[#facc15]"
+                isLight ? "text-[#1b5e3f]" : "text-[#facc15]"
               }`}
             >
               Urban Farm
@@ -69,7 +70,11 @@ export function Navbar() {
                 href={link.href}
                 className={`px-3.5 py-2 text-sm font-semibold transition-colors ${
                   active
-                    ? "text-[#facc15] border-b-2 border-[#facc15]"
+                    ? isLight
+                      ? "text-[#1b5e3f] border-b-2 border-[#facc15]"
+                      : "text-[#facc15] border-b-2 border-[#facc15]"
+                    : isLight
+                    ? "text-[#071a11] hover:text-[#1b5e3f]"
                     : "text-white/90 hover:text-[#facc15]"
                 }`}
               >
@@ -94,7 +99,7 @@ export function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label="Toggle navigation menu"
             className={`lg:hidden p-2 transition-colors cursor-pointer ${
-              open ? "text-[#071a11]" : "text-white hover:text-[#facc15]"
+              isLight ? "text-[#071a11]" : "text-white hover:text-[#facc15]"
             }`}
           >
             {open ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}

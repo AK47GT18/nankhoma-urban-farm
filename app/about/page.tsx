@@ -9,7 +9,7 @@ export default function AboutPage() {
       {/* 1. Green-Tinted Hero Banner (matching reference) */}
       <section className="relative bg-[#0c2b1d] text-white py-20 lg:py-26 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80"
+          src="/images/view.jpg"
           alt="Nankhoma Urban Farm lush greenery"
           className="absolute inset-0 w-full h-full object-cover opacity-25"
         />
@@ -97,13 +97,13 @@ export default function AboutPage() {
           {/* Center Column: Staggered 3-Photo Collage + Green Badge */}
           <div className="lg:col-span-4 relative space-y-4">
             <img
-              src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=700&q=80"
+              src="/images/pool3.jpg"
               alt="Swimming pool at Nankhoma"
               className="rounded-2xl w-4/5 h-36 object-cover shadow-md"
             />
             <div className="relative flex justify-end">
               <img
-                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=80"
+                src="/images/picnic.jpg"
                 alt="Family outdoor recreation"
                 className="rounded-2xl w-4/5 h-44 object-cover shadow-md"
               />
@@ -115,7 +115,7 @@ export default function AboutPage() {
               </div>
             </div>
             <img
-              src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=80"
+              src="/images/bird.jpg"
               alt="Rabbit feeding experience"
               className="rounded-2xl w-4/5 h-36 object-cover shadow-md"
             />
@@ -156,7 +156,7 @@ export default function AboutPage() {
       {/* 3. Full-Width Green-Tinted Scenic Banner (matching reference) */}
       <section className="relative bg-[#0c2b1d] text-white py-20 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1600&q=80"
+          src="/images/event.jpg"
           alt="Outdoor gatherings at Nankhoma Urban Farm"
           className="absolute inset-0 w-full h-full object-cover opacity-25"
         />
@@ -190,22 +190,22 @@ export default function AboutPage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <img
-                src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=700&q=80"
+                src="/images/tap.jpg"
                 alt="Paintball adventure"
                 className="rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-xl rounded-bl-xl h-44 w-full object-cover shadow-md"
               />
               <img
-                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80"
+                src="/images/bar.jpg"
                 alt="Restaurant dining"
                 className="rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-xl rounded-bl-xl h-44 w-full object-cover shadow-md mt-4"
               />
               <img
-                src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=700&q=80"
+                src="/images/pool3.jpg"
                 alt="Swimming pool"
                 className="rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-xl rounded-bl-xl h-44 w-full object-cover shadow-md"
               />
               <img
-                src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=80"
+                src="/images/bird.jpg"
                 alt="Rabbit feeding and nature"
                 className="rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-xl rounded-bl-xl h-44 w-full object-cover shadow-md mt-4"
               />

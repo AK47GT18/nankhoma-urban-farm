@@ -25,7 +25,7 @@ export default function RestaurantPage() {
         title="The Nankhoma Restaurant"
         description="Refuel after a swim, Segway ride, or paintball match with freshly prepared pizza, chicken & chips, chilled drinks, and bar favorites."
         breadcrumb="Restaurant"
-        image="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80"
+        image="/images/bar.jpg"
       />
 
       {/* Interactive Filter + Visual Menu */}

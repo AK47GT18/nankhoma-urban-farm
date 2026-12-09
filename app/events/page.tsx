@@ -28,7 +28,7 @@ export default function EventsPage() {
         title="Events & Happenings"
         description="Stay up to date with upcoming weekend specials, corporate team-building days, and family celebrations at Nankhoma Urban Farm."
         breadcrumb="Events"
-        image="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1600&q=80"
+        image="/images/event.jpg"
       />
 
       <section className="py-16 bg-[#f8faf6]">

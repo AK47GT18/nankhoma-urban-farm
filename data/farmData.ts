@@ -68,8 +68,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Adventure",
     description:
       "Guided or recreational Segway experiences along scenic farm trails—an exciting way for teens, adults, and groups to explore the grounds.",
-    image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/ridibg.jpg",
     ageRequirement: "10+ years (confirm weight/age limits)",
     duration: "20–45 mins per session",
     priceNote: "Per person / session — confirm rate",
@@ -82,8 +81,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Adventure",
     description:
       "Competitive, adrenaline-filled recreational paintball sessions ideal for friend groups, birthdays, and corporate team-building challenges.",
-    image:
-      "https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/tap.jpg",
     ageRequirement: "12+ years",
     duration: "1–2 hours",
     priceNote: "Per person / group package — confirm rate",
@@ -96,8 +94,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Water & Pool",
     description:
       "Cool off in our signature outdoor swimming pool surrounded by lush greenery and shaded seating. Ideal for weekend family dips and sunny afternoons.",
-    image:
-      "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/pool.jpg",
     ageRequirement: "All ages (children must be supervised)",
     duration: "Full-day or session access",
     priceNote: "Adult / child rate — confirm at gate",
@@ -110,8 +107,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Adventure",
     description:
       "Spacious manicured lawns and open-air leisure zones for picnics, lawn games, and relaxed family time away from city traffic.",
-    image:
-      "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/picnic.jpg",
     ageRequirement: "All ages",
     duration: "Flexible (2–6 hours)",
     priceNote: "Included with general admission",
@@ -123,8 +119,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Farm & Animals",
     description:
       "Interactive, gentle rabbit feeding sessions—a favorite hands-on experience for children and families visiting the farm.",
-    image:
-      "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/petting zoo.jpg",
     ageRequirement: "All ages (kid-friendly)",
     duration: "20–30 mins",
     priceNote: "Per person / feeding session — confirm rate",
@@ -137,8 +132,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Farm & Animals",
     description:
       "Observe local birdlife in a peaceful, green urban-farm environment—perfect for nature lovers, photographers, and quiet morning walks.",
-    image:
-      "https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/bird.jpg",
     ageRequirement: "All ages",
     duration: "45–90 mins",
     priceNote: "Per person / guided tour — confirm rate",
@@ -150,8 +144,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Farm & Animals",
     description:
       "Discover and observe farm animals in a clean, well-kept outdoor setting designed for curious young minds and family outings.",
-    image:
-      "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/foam.jpg",
     ageRequirement: "All ages",
     duration: "30–60 mins",
     priceNote: "Confirm if included in admission",
@@ -163,8 +156,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Creative & Scenic",
     description:
       "Hands-on creative sculpting experiences alongside our decorative garden sculptures. Confirm the specific sculpting medium and session schedule.",
-    image:
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/photo.jpg",
     ageRequirement: "6+ years",
     duration: "45–60 mins",
     priceNote: "Per person / session — confirm rate",
@@ -176,8 +168,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Creative & Scenic",
     description:
       "Relaxation, sightseeing, and photography opportunities across landscaped gardens, viewpoints, and handcrafted decorative features.",
-    image:
-      "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/view.jpg",
     ageRequirement: "All ages",
     duration: "Self-guided",
     priceNote: "Confirm if included in admission",
@@ -296,24 +287,21 @@ export const RESTAURANT_MENU: MenuItem[] = [
     name: "Wood-Fired / Farmhouse Pizza",
     description: "Freshly baked Margherita, Chicken, or Meat Feast pizza.",
     price: "MK 18,000",
-    image:
-      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
+    image: "/images/pizza.jpg",
     category: "Pizza, Chips & Chicken",
   },
   {
     name: "Crispy Chicken & Chips",
     description: "Golden fried or flame-grilled chicken served with crispy chips.",
     price: "MK 12,500",
-    image:
-      "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+    image: "/images/pizza1.jpg",
     category: "Pizza, Chips & Chicken",
   },
   {
     name: "Farmhouse Braai & Chicken Platter",
     description: "Chargrilled chicken & cuts served with chips or nsima and salad.",
     price: "MK 25,000",
-    image:
-      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
+    image: "/images/bar.jpg",
     category: "Pizza, Chips & Chicken",
   },
   {
@@ -355,43 +343,115 @@ export const GALLERY_ITEMS = [
     id: "g1",
     title: "Sunlit Swimming Pool",
     category: "Swimming Pool",
-    image:
-      "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=80",
+    image: "/images/pool.jpg",
   },
   {
     id: "g2",
-    title: "Paintball & Group Action",
-    category: "Adventure",
-    image:
-      "https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=900&q=80",
+    title: "Poolside Lounging & Fun",
+    category: "Swimming Pool",
+    image: "/images/pool1.jpg",
   },
   {
     id: "g3",
-    title: "Lush Garden Walkways",
-    category: "The Farm",
-    image:
-      "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80",
+    title: "Weekend Pool Splash",
+    category: "Swimming Pool",
+    image: "/images/pool3.jpg",
   },
   {
     id: "g4",
-    title: "Rabbit Feeding & Animals",
-    category: "Animals",
-    image:
-      "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80",
+    title: "Paintball & Group Action",
+    category: "Adventure",
+    image: "/images/tap.jpg",
   },
   {
     id: "g5",
-    title: "Restaurant & Outdoor Dining",
-    category: "Dining",
-    image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+    title: "Paintball Arena",
+    category: "Adventure",
+    image: "/images/tap1.jpg",
   },
   {
     id: "g6",
-    title: "Team Building & Events",
+    title: "Segway Trail Riding",
+    category: "Adventure",
+    image: "/images/ridibg.jpg",
+  },
+  {
+    id: "g7",
+    title: "Lush Garden Walkways",
+    category: "The Farm",
+    image: "/images/view.jpg",
+  },
+  {
+    id: "g8",
+    title: "Scenic Farm Views",
+    category: "The Farm",
+    image: "/images/view1.jpg",
+  },
+  {
+    id: "g9",
+    title: "Outdoor Photo Spots",
+    category: "The Farm",
+    image: "/images/photo.jpg",
+  },
+  {
+    id: "g10",
+    title: "Rabbit Feeding & Petting Zoo",
+    category: "Animals",
+    image: "/images/petting zoo.jpg",
+  },
+  {
+    id: "g11",
+    title: "Bird Watching",
+    category: "Animals",
+    image: "/images/bird.jpg",
+  },
+  {
+    id: "g12",
+    title: "Wood-Fired Pizza",
+    category: "Dining",
+    image: "/images/pizza.jpg",
+  },
+  {
+    id: "g13",
+    title: "Bar & Refreshments",
+    category: "Dining",
+    image: "/images/bar.jpg",
+  },
+  {
+    id: "g14",
+    title: "Family Picnic Lawns",
     category: "Events",
-    image:
-      "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80",
+    image: "/images/picnic.jpg",
+  },
+  {
+    id: "g15",
+    title: "Team Building & Celebrations",
+    category: "Events",
+    image: "/images/event.jpg",
+  },
+  {
+    id: "g16",
+    title: "Paintball Group Match",
+    category: "Adventure",
+    image: "/images/tap3.jpg",
+  },
+  {
+    id: "g17",
+    title: "Garden Sunset View",
+    category: "The Farm",
+    image: "/images/view3.jpg",
+  },
+  {
+    id: "g18",
+    title: "Crispy Chicken & Chips",
+    category: "Dining",
+    image: "/images/pizza1.jpg",
+  },
+  {
+    id: "g19",
+    title: "Farmyard & Nature",
+    category: "Animals",
+    image: "/images/foam.jpg",
   },
 ];
 

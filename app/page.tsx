@@ -28,7 +28,7 @@ export default function HomePage() {
       {/* 1. FULL-BLEED 100VH HERO WITH TRANSPARENT NAVBAR OVERLAY */}
       <section className="relative min-h-screen flex items-end pb-10 lg:pb-14 bg-[#071a11] text-white overflow-hidden pt-28">
         <img
-          src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1800&q=80"
+          src="/images/pool.jpg"
           alt="Nankhoma Urban Farm outdoor pool and greenery"
           className="absolute inset-0 w-full h-full object-cover scale-105"
         />
@@ -90,7 +90,7 @@ export default function HomePage() {
           >
             <div className="relative rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-2xl rounded-bl-2xl overflow-hidden shadow-2xl aspect-[4/3] ring-1 ring-[#0c2b1d]/10">
               <img
-                src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80"
+                src="/images/view.jpg"
                 alt="Scenic gardens at Nankhoma Urban Farm"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -175,7 +175,7 @@ export default function HomePage() {
                 </ul>
               </div>
               <img
-                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80"
+                src="/images/picnic.jpg"
                 alt="Family picnic"
                 className="w-full sm:w-36 h-28 rounded-2xl object-cover shrink-0 shadow-md"
               />
@@ -217,21 +217,21 @@ export default function HomePage() {
                 href: "/experiences",
                 title: "Adventure & Pool",
                 desc: "Segway riding, paintball shooting, and our outdoor swimming pool for families and groups.",
-                img: "https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=900&q=80",
+                img: "/images/pool1.jpg",
                 icon: FiCompass,
               },
               {
                 href: "/restaurant",
                 title: "The Farm Restaurant",
                 desc: "Freshly grilled mains, family platters, and chilled drinks served in a scenic garden setting.",
-                img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+                img: "/images/pizza.jpg",
                 icon: FaUtensils,
               },
               {
-                href: "/experiences#events",
+                href: "/events",
                 title: "Team Building & Events",
                 desc: "Corporate outings, birthdays, school trips, and private group celebrations tailored to your team.",
-                img: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80",
+                img: "/images/event.jpg",
                 icon: FiUsers,
               },
             ].map((card, idx) => {
@@ -383,28 +383,28 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden h-72 md:h-full shadow-md group">
               <img
-                src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=80"
+                src="/images/pool1.jpg"
                 alt="Swimming pool"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="rounded-3xl overflow-hidden h-56 shadow-md group">
               <img
-                src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=80"
+                src="/images/petting zoo.jpg"
                 alt="Rabbit feeding"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="rounded-3xl overflow-hidden h-56 shadow-md group">
               <img
-                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=80"
+                src="/images/picnic.jpg"
                 alt="Family outing"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="md:col-span-2 rounded-3xl overflow-hidden h-56 shadow-md group">
               <img
-                src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80"
+                src="/images/view1.jpg"
                 alt="Scenic gardens"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -470,7 +470,7 @@ export default function HomePage() {
           <div className="lg:col-span-5 space-y-5">
             <div className="relative rounded-tl-[4.5rem] rounded-br-[4.5rem] rounded-tr-2xl rounded-bl-2xl overflow-hidden shadow-xl h-80">
               <img
-                src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80"
+                src="/images/view1.jpg"
                 alt="Nankhoma Urban Farm gardens"
                 className="w-full h-full object-cover"
               />

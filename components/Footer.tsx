@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaLeaf, FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
 import { FiMapPin, FiArrowUpRight } from "react-icons/fi";
 import { FARM_INFO } from "@/data/farmData";
 
@@ -11,9 +11,11 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#facc15] flex items-center justify-center text-[#071a11]">
-                <FaLeaf className="w-5 h-5" />
-              </div>
+              <img
+                src="/logo.jpg"
+                alt="Nankhoma Urban Farm Logo"
+                className="w-10 h-10 rounded-full object-cover shadow-sm"
+              />
               <div className="leading-tight">
                 <span className="block font-extrabold text-lg text-white">
                   Nankhoma

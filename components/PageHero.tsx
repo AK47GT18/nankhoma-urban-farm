@@ -11,7 +11,7 @@ export function PageHero({
   title,
   description,
   breadcrumb,
-  image = "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80",
+  image = "/images/view.jpg",
 }: PageHeroProps) {
   return (
     <section className="relative bg-[#0c2b1d] text-white py-20 lg:py-24 overflow-hidden">

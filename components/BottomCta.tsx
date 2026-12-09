@@ -5,7 +5,7 @@ export function BottomCta() {
   return (
     <section className="relative py-14 bg-[#071a11] text-white overflow-hidden">
       <img
-        src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1600&q=80"
+        src="/images/view.jpg"
         alt="Group outing at Nankhoma Urban Farm"
         className="absolute inset-0 w-full h-full object-cover opacity-35"
       />
