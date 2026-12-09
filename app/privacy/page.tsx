@@ -32,12 +32,12 @@ export default function PrivacyPage() {
         breadcrumb="Privacy Policy"
       />
 
-      <section className="py-16 bg-[#f8faf6]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {PRIVACY_SECTIONS.map((sec) => (
             <div
               key={sec.title}
-              className="bg-white border border-[#e5ede6] rounded-2xl p-6 sm:p-8 shadow-sm space-y-2"
+              className="border-b border-[#e5ede6] pb-6 last:border-b-0 space-y-2"
             >
               <h2 className="text-lg font-extrabold text-[#071a11]">
                 {sec.title}

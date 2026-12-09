@@ -136,7 +136,7 @@ export default function HomePage() {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-6 space-y-6 pt-4 lg:pt-0"
           >
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f] bg-[#e6f0e8] px-4 py-1.5 rounded-full">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f]">
               About Nankhoma Urban Farm
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#071a11] leading-tight">
@@ -148,7 +148,7 @@ export default function HomePage() {
               sculpting, and relaxed garden dining in one accessible venue.
             </p>
 
-            <div className="bg-[#f8faf6] border border-[#dce6dd] rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+            <div className="pt-2 flex flex-col sm:flex-row items-center gap-6">
               <div className="flex-1 space-y-2.5">
                 <h3 className="font-extrabold text-[#071a11] text-sm uppercase tracking-wider">
                   What Makes Us Different
@@ -203,7 +203,7 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="text-center max-w-2xl mx-auto mb-14 space-y-3"
           >
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f] bg-[#e6f0e8] px-4 py-1.5 rounded-full">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f]">
               Our Experiences
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#071a11]">
@@ -365,7 +365,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f] bg-[#e6f0e8] px-4 py-1.5 rounded-full mb-2">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f] mb-2">
                 Life at Nankhoma
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#071a11]">
@@ -418,7 +418,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             <div className="mb-8 space-y-2">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f] bg-[#e6f0e8] px-4 py-1.5 rounded-full">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f]">
                 Got Questions?
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#071a11]">
