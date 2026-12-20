@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import { FaInstagram, FaFacebookF, FaTiktok } from "react-icons/fa";
 import { PageHero } from "@/components/PageHero";
+import { MotionReveal } from "@/components/MotionReveal";
 import { FARM_INFO } from "@/data/farmData";
 
 export default function VisitContactPage() {
@@ -56,7 +57,7 @@ export default function VisitContactPage() {
       <section className="py-16 bg-[#f8faf6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left: Plan Your Visit (open section layout, no card wrappers) */}
-          <div className="lg:col-span-5 space-y-8">
+          <MotionReveal direction="left" className="lg:col-span-5 space-y-8">
             <div className="space-y-6">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#1b5e3f]">
@@ -164,13 +165,14 @@ export default function VisitContactPage() {
                 </a>
               </div>
             </div>
-          </div>
+          </MotionReveal>
 
           {/* Right: Booking & Enquiry Form */}
-          <div
-            id="enquire"
+          <MotionReveal
+            direction="right"
             className="lg:col-span-7 bg-white border border-[#e5ede6] rounded-3xl p-8 sm:p-10 shadow-sm"
           >
+            <div id="enquire">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071a11] mb-2">
               Book a Visit or Request an Event Quote
             </h2>
@@ -319,7 +321,8 @@ export default function VisitContactPage() {
                 </button>
               </form>
             )}
-          </div>
+            </div>
+          </MotionReveal>
         </div>
       </section>
 

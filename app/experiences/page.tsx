@@ -154,15 +154,15 @@ export default function ExperiencesPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PACKAGES.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`rounded-3xl p-8 flex flex-col justify-between ${
-                  pkg.highlighted
-                    ? "bg-[#facc15] text-[#071a11] shadow-2xl"
-                    : "bg-[#0c2b1d] text-white border border-white/10"
-                }`}
-              >
+            {PACKAGES.map((pkg, idx) => (
+              <MotionReveal key={pkg.id} delay={idx * 0.1}>
+                <div
+                  className={`h-full rounded-3xl p-8 flex flex-col justify-between ${
+                    pkg.highlighted
+                      ? "bg-[#facc15] text-[#071a11] shadow-2xl"
+                      : "bg-[#0c2b1d] text-white border border-white/10"
+                  }`}
+                >
                 <div>
                   {pkg.badge && (
                     <span className="inline-block bg-[#071a11] text-[#facc15] text-[11px] font-bold uppercase px-3 py-1 rounded-full mb-4">
@@ -205,7 +205,8 @@ export default function ExperiencesPage() {
                 >
                   {pkg.ctaText}
                 </Link>
-              </div>
+                </div>
+              </MotionReveal>
             ))}
           </div>
         </div>
