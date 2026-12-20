@@ -84,7 +84,7 @@ export default function HomePage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: false, margin: "-60px" }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-6 relative"
           >
@@ -132,7 +132,7 @@ export default function HomePage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: false, margin: "-60px" }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-6 space-y-6 pt-4 lg:pt-0"
           >
@@ -199,7 +199,7 @@ export default function HomePage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: false, margin: "-60px" }}
             transition={{ duration: 0.6 }}
             className="text-center max-w-2xl mx-auto mb-14 space-y-3"
           >
@@ -242,7 +242,7 @@ export default function HomePage() {
                   variants={fadeUp}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true, margin: "-60px" }}
+                  viewport={{ once: false, margin: "-40px" }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                 >
                   <Link
@@ -285,7 +285,7 @@ export default function HomePage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: false, margin: "-60px" }}
             transition={{ duration: 0.6 }}
             className="text-center max-w-2xl mx-auto mb-14 space-y-3"
           >

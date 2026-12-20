@@ -2,6 +2,8 @@ import Link from "next/link";
 import { FiCheck, FiCompass, FiShield, FiSun } from "react-icons/fi";
 import { FaLeaf } from "react-icons/fa";
 import { CoreValuesShowcase } from "@/components/CoreValuesShowcase";
+import { MotionReveal } from "@/components/MotionReveal";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
 
 export default function AboutPage() {
   return (
@@ -36,7 +38,7 @@ export default function AboutPage() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Title + 4 Stats + CTA */}
-          <div className="lg:col-span-4 space-y-6">
+          <MotionReveal direction="left" className="lg:col-span-4 space-y-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#1b5e3f]">
                 About Nankhoma
@@ -54,7 +56,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-6 pt-2">
               <div>
                 <p className="text-2xl sm:text-3xl font-extrabold text-[#0c2b1d]">
-                  4.0★
+                  <AnimatedCounter target={4.0} decimals={1} suffix="★" />
                 </p>
                 <p className="text-xs text-[#3f5949] font-medium">
                   Google Rating (23 Reviews)
@@ -62,7 +64,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="text-2xl sm:text-3xl font-extrabold text-[#0c2b1d]">
-                  9+
+                  <AnimatedCounter target={9} suffix="+" />
                 </p>
                 <p className="text-xs text-[#3f5949] font-medium">
                   Outdoor &amp; Farm Experiences
@@ -92,7 +94,7 @@ export default function AboutPage() {
             >
               Explore Experiences
             </Link>
-          </div>
+          </MotionReveal>
 
           {/* Center Column: Staggered 3-Photo Collage + Green Badge */}
           <div className="lg:col-span-4 relative space-y-4">
