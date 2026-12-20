@@ -345,7 +345,7 @@ export default function HomePage() {
                 </div>
 
                 <Link
-                  href="/visit#enquire"
+                  href="/visit"
                   className={`w-full text-center font-bold py-3.5 rounded-full transition-colors ${
                     pkg.highlighted
                       ? "bg-[#071a11] text-white hover:bg-[#13442e]"
@@ -482,7 +482,7 @@ export default function HomePage() {
                   Still have questions? Visit or message our team.
                 </p>
                 <Link
-                  href="/visit#enquire"
+                  href="/visit"
                   className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#facc15] hover:underline"
                 >
                   Plan Your Visit <FiArrowUpRight />

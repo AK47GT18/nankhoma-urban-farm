@@ -17,17 +17,17 @@ export function MotionReveal({
 }: MotionRevealProps) {
   const initialOffset =
     direction === "left"
-      ? { x: -32, y: 0 }
+      ? { x: -40, y: 0 }
       : direction === "right"
-      ? { x: 32, y: 0 }
+      ? { x: 40, y: 0 }
       : { x: 0, y: 24 };
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...initialOffset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, filter: "blur(8px)", ...initialOffset }}
+      whileInView={{ opacity: 1, filter: "blur(0px)", x: 0, y: 0 }}
       viewport={{ once: false, amount: 0.12 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

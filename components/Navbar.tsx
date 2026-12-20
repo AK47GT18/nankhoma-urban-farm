@@ -87,7 +87,7 @@ export function Navbar() {
         {/* CTA + Mobile toggle */}
         <div className="flex items-center gap-3">
           <Link
-            href="/visit#enquire"
+            href="/visit"
             className="hidden sm:inline-flex items-center gap-2 bg-[#facc15] hover:bg-[#eab308] text-[#071a11] font-bold text-sm px-5 py-2.5 rounded-full shadow-sm transition-all"
           >
             Book a Visit
@@ -128,7 +128,7 @@ export function Navbar() {
             );
           })}
           <Link
-            href="/visit#enquire"
+            href="/visit"
             onClick={() => setOpen(false)}
             className="mt-3 flex items-center justify-center gap-2 w-full bg-[#facc15] text-[#071a11] font-bold text-sm px-5 py-3 rounded-xl"
           >

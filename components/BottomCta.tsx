@@ -24,7 +24,7 @@ export function BottomCta() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <Link
-            href="/visit#enquire"
+            href="/visit"
             className="inline-flex items-center gap-2 bg-[#facc15] hover:bg-[#eab308] text-[#071a11] font-bold text-sm px-7 py-3 rounded-full shadow-lg transition-all"
           >
             Book Your Visit
