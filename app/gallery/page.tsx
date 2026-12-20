@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { PageHero } from "@/components/PageHero";
+import { MotionReveal } from "@/components/MotionReveal";
 import { GALLERY_ITEMS } from "@/data/farmData";
 
 const GALLERY_CATEGORIES = [
@@ -83,24 +84,25 @@ export default function GalleryPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {items.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                className="group relative rounded-tl-[3.5rem] rounded-br-[3.5rem] rounded-tr-xl rounded-bl-xl overflow-hidden bg-white border border-[#e5ede6] shadow-sm aspect-[4/3] text-left cursor-pointer"
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071a11]/80 via-transparent to-transparent flex flex-col justify-end p-5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#facc15]">
-                    {item.category}
-                  </span>
-                  <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                </div>
-              </button>
+              <MotionReveal key={item.id} delay={(idx % 3) * 0.06}>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="group relative w-full rounded-tl-[3.5rem] rounded-br-[3.5rem] rounded-tr-xl rounded-bl-xl overflow-hidden bg-white border border-[#e5ede6] shadow-sm aspect-[4/3] text-left cursor-pointer"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071a11]/80 via-transparent to-transparent flex flex-col justify-end p-5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#facc15]">
+                      {item.category}
+                    </span>
+                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                  </div>
+                </button>
+              </MotionReveal>
             ))}
           </div>
         </div>

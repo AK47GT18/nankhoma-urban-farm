@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { FiArrowUpRight, FiCalendar, FiClock } from "react-icons/fi";
 import { PageHero } from "@/components/PageHero";
+import { MotionReveal } from "@/components/MotionReveal";
 import { EVENT_POSTS } from "@/data/farmData";
 
 const EVENT_CATEGORIES = [
@@ -64,50 +65,51 @@ export default function EventsPage() {
 
           {/* Editorial Event Cards (3-column compact grid) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredPosts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/events/${post.id}`}
-                className="group bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative h-52 overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071a11]/60 via-transparent to-transparent" />
-                    <span className="absolute top-3.5 left-3.5 bg-[#facc15] text-[#071a11] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-                      {post.category}
-                    </span>
-                  </div>
-
-                  <div className="p-5 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#1b5e3f]">
-                      <span className="inline-flex items-center gap-1">
-                        <FiCalendar /> {post.date}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <FiClock /> {post.time}
+            {filteredPosts.map((post, idx) => (
+              <MotionReveal key={post.id} delay={(idx % 3) * 0.08}>
+                <Link
+                  href={`/events/${post.id}`}
+                  className="group h-full bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative h-52 overflow-hidden">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#071a11]/60 via-transparent to-transparent" />
+                      <span className="absolute top-3.5 left-3.5 bg-[#facc15] text-[#071a11] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                        {post.category}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-extrabold text-[#071a11] group-hover:text-[#1b5e3f] transition-colors leading-snug">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs text-[#3f5949] leading-relaxed line-clamp-2">
-                      {post.summary}
-                    </p>
-                  </div>
-                </div>
+                    <div className="p-5 space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#1b5e3f]">
+                        <span className="inline-flex items-center gap-1">
+                          <FiCalendar /> {post.date}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <FiClock /> {post.time}
+                        </span>
+                      </div>
 
-                <div className="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold text-[#0c2b1d]">
-                  <span className="inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                    Read Event Details <FiArrowUpRight className="w-4 h-4 text-[#1b5e3f]" />
-                  </span>
-                </div>
-              </Link>
+                      <h3 className="text-lg font-extrabold text-[#071a11] group-hover:text-[#1b5e3f] transition-colors leading-snug">
+                        {post.title}
+                      </h3>
+                      <p className="text-xs text-[#3f5949] leading-relaxed line-clamp-2">
+                        {post.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold text-[#0c2b1d]">
+                    <span className="inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                      Read Event Details <FiArrowUpRight className="w-4 h-4 text-[#1b5e3f]" />
+                    </span>
+                  </div>
+                </Link>
+              </MotionReveal>
             ))}
           </div>
         </div>

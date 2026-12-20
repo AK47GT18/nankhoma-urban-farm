@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { FiArrowUpRight, FiCheck, FiClock, FiShield, FiUsers } from "react-icons/fi";
 import { PageHero } from "@/components/PageHero";
+import { MotionReveal } from "@/components/MotionReveal";
 import { ACTIVITIES, PACKAGES, EVENT_PACKAGES } from "@/data/farmData";
 
 const CATEGORIES = [
@@ -72,7 +73,7 @@ export default function ExperiencesPage() {
                   idx % 2 === 0 ? "bg-[#f8faf6]" : "bg-white"
                 }`}
               >
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <MotionReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                   <div
                     className={`lg:col-span-6 ${
                       isReversed ? "lg:order-2" : ""
@@ -128,7 +129,7 @@ export default function ExperiencesPage() {
                       </Link>
                     </div>
                   </div>
-                </div>
+                </MotionReveal>
               </div>
             );
           })}

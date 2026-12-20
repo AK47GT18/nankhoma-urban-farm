@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PageHero } from "@/components/PageHero";
+import { MotionReveal } from "@/components/MotionReveal";
 import { RESTAURANT_MENU } from "@/data/farmData";
 
 const MENU_CATEGORIES = [
@@ -61,39 +62,38 @@ export default function RestaurantPage() {
 
           {/* Refined Menu Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredItems.map((item) => (
-              <div
-                key={item.name}
-                className="group bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+            {filteredItems.map((item, idx) => (
+              <MotionReveal key={item.name} delay={(idx % 3) * 0.08}>
+                <div className="group h-full bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                  <div>
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+
+                    <div className="p-6 space-y-2">
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#1b5e3f]">
+                        {item.category}
+                      </span>
+                      <h3 className="text-lg font-extrabold text-[#071a11] leading-snug">
+                        {item.name}
+                      </h3>
+                      <p className="text-sm text-[#3f5949] leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="p-6 space-y-2">
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#1b5e3f]">
-                      {item.category}
+                  <div className="px-6 py-4 bg-[#f8faf6] border-t border-[#e5ede6] flex items-center justify-between">
+                    <span className="text-base font-extrabold text-[#071a11]">
+                      {item.price}
                     </span>
-                    <h3 className="text-lg font-extrabold text-[#071a11] leading-snug">
-                      {item.name}
-                    </h3>
-                    <p className="text-sm text-[#3f5949] leading-relaxed">
-                      {item.description}
-                    </p>
                   </div>
                 </div>
-
-                <div className="px-6 py-4 bg-[#f8faf6] border-t border-[#e5ede6] flex items-center justify-between">
-                  <span className="text-base font-extrabold text-[#071a11]">
-                    {item.price}
-                  </span>
-                </div>
-              </div>
+              </MotionReveal>
             ))}
           </div>
         </div>
