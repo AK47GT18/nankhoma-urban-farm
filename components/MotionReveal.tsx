@@ -7,6 +7,7 @@ interface MotionRevealProps {
   delay?: number;
   direction?: "up" | "left" | "right";
   className?: string;
+  layout?: boolean;
 }
 
 export function MotionReveal({
@@ -14,6 +15,7 @@ export function MotionReveal({
   delay = 0,
   direction = "up",
   className = "",
+  layout = false,
 }: MotionRevealProps) {
   const initialOffset =
     direction === "left"
@@ -24,9 +26,11 @@ export function MotionReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, filter: "blur(8px)", ...initialOffset }}
+      layout={layout}
+      initial={{ opacity: 0, filter: "blur(6px)", ...initialOffset }}
       whileInView={{ opacity: 1, filter: "blur(0px)", x: 0, y: 0 }}
-      viewport={{ once: false, amount: 0.12 }}
+      exit={{ opacity: 0, scale: 0.96, filter: "blur(4px)" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowUpRight, FiCheck, FiClock, FiShield, FiUsers } from "react-icons/fi";
 import { PageHero } from "@/components/PageHero";
 import { MotionReveal } from "@/components/MotionReveal";
@@ -15,6 +16,70 @@ const CATEGORIES = [
   "Animals & Nature",
 ] as const;
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const activityPhotoReveal = {
+  hidden: ({ x }: { x: number; delay: number }) => ({
+    opacity: 0,
+    x,
+    scale: 0.96,
+  }),
+  visible: ({ delay }: { x: number; delay: number }) => ({
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    transition: { duration: 0.65, delay, ease: EASE },
+  }),
+};
+
+const activityFadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay, ease: EASE },
+  }),
+};
+
+const activityChipReveal = {
+  hidden: { opacity: 0, y: 14, scale: 0.92 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring" as const,
+      stiffness: 340,
+      damping: 22,
+      delay,
+    },
+  }),
+};
+
+const activityTagReveal = {
+  hidden: { opacity: 0, y: -10, scale: 0.7 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring" as const,
+      stiffness: 320,
+      damping: 18,
+      delay,
+    },
+  }),
+};
+
+const activityLineReveal = {
+  hidden: { opacity: 0, y: 12 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, delay, ease: EASE },
+  }),
+};
+
 export default function ExperiencesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
@@ -27,14 +92,14 @@ export default function ExperiencesPage() {
     <div className="flex flex-col">
       <PageHero
         title="Activities &amp; Team Building"
-        description="Explore our outdoor adventure activities, swimming pool, farm animal encounters, sculpting, admission packages, and corporate team-building events—all in one place."
+        description="Explore our outdoor adventure activities, swimming pool, farm animal encounters, sculpting, admission packages, and corporate team-building events, all in one place."
         breadcrumb="Activities"
       />
 
       {/* Activities Catalogue (Full-Width Alternating Sections) */}
       <section id="activities" className="bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <MotionReveal className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 className="text-3xl font-extrabold text-[#071a11]">
                 Activities Catalogue
@@ -46,9 +111,12 @@ export default function ExperiencesPage() {
 
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => (
-                <button
+                <motion.button
                   key={cat}
                   type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 22 }}
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     selectedCategory === cat
@@ -57,89 +125,165 @@ export default function ExperiencesPage() {
                   }`}
                 >
                   {cat}
-                </button>
+                </motion.button>
               ))}
             </div>
-          </div>
+          </MotionReveal>
         </div>
 
-        <div>
+        <AnimatePresence mode="popLayout">
           {filteredActivities.map((act, idx) => {
             const isReversed = idx % 2 === 1;
             return (
-              <div
+              <motion.div
                 key={act.id}
+                layout
+                exit={{ opacity: 0, scale: 0.97, y: -10 }}
+                transition={{ duration: 0.35, ease: EASE }}
                 className={`py-14 ${
                   idx % 2 === 0 ? "bg-[#f8faf6]" : "bg-white"
                 }`}
               >
-                <MotionReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                  <div
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+                >
+                  <motion.div
+                    variants={activityPhotoReveal}
+                    custom={{ x: isReversed ? 56 : -56, delay: 0.04 }}
                     className={`lg:col-span-6 ${
                       isReversed ? "lg:order-2" : ""
                     }`}
                   >
                     <div className="relative h-80 sm:h-96 rounded-tl-[3.5rem] rounded-br-[3.5rem] rounded-tr-2xl rounded-bl-2xl overflow-hidden shadow-lg">
-                      <img
+                      <motion.img
+                        variants={{
+                          hidden: { scale: 1.08 },
+                          visible: {
+                            scale: 1,
+                            transition: { duration: 0.8, delay: 0.04, ease: EASE },
+                          },
+                        }}
                         src={act.image}
                         alt={act.title}
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-5 left-5 bg-[#071a11]/85 backdrop-blur-sm text-[#facc15] text-xs font-bold px-4 py-1.5 rounded-full">
+                      <motion.span
+                        variants={activityTagReveal}
+                        custom={0.34}
+                        className="absolute top-5 left-5 bg-[#071a11]/85 backdrop-blur-sm text-[#facc15] text-xs font-bold px-4 py-1.5 rounded-full"
+                      >
                         {act.category}
-                      </span>
+                      </motion.span>
                     </div>
-                  </div>
+                  </motion.div>
 
-                  <div
+                  <motion.div
                     className={`lg:col-span-6 space-y-5 ${
                       isReversed ? "lg:order-1" : ""
                     }`}
                   >
-                    <h3 className="text-3xl sm:text-4xl font-extrabold text-[#071a11]">
+                    <motion.h3
+                      variants={activityFadeUp}
+                      custom={0.46}
+                      className="text-3xl sm:text-4xl font-extrabold text-[#071a11]"
+                    >
                       {act.title}
-                    </h3>
-                    <p className="text-base text-[#3f5949] leading-relaxed">
+                    </motion.h3>
+                    <motion.p
+                      variants={activityFadeUp}
+                      custom={0.54}
+                      className="text-base text-[#3f5949] leading-relaxed"
+                    >
                       {act.description}
-                    </p>
+                    </motion.p>
 
-                    <div className="flex flex-wrap gap-2.5 text-xs font-semibold text-[#1e3a2b] pt-1">
-                      <span className="inline-flex items-center gap-1.5 bg-white border border-[#dce6dd] px-4 py-2 rounded-full">
+                    <motion.div
+                      variants={activityFadeUp}
+                      custom={0.62}
+                      className="flex flex-wrap gap-2.5 text-xs font-semibold text-[#1e3a2b] pt-1"
+                    >
+                      <motion.span
+                        variants={activityChipReveal}
+                        custom={0.64}
+                        className="inline-flex items-center gap-1.5 bg-white border border-[#dce6dd] px-4 py-2 rounded-full"
+                      >
                         <FiUsers className="text-[#1b5e3f]" /> {act.ageRequirement}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 bg-white border border-[#dce6dd] px-4 py-2 rounded-full">
+                      </motion.span>
+                      <motion.span
+                        variants={activityChipReveal}
+                        custom={0.7}
+                        className="inline-flex items-center gap-1.5 bg-white border border-[#dce6dd] px-4 py-2 rounded-full"
+                      >
                         <FiClock className="text-[#1b5e3f]" /> {act.duration}
-                      </span>
-                    </div>
+                      </motion.span>
+                    </motion.div>
 
-                    <p className="text-xs text-[#3f5949] flex items-start gap-2">
+                    <motion.p
+                      variants={activityFadeUp}
+                      custom={0.76}
+                      className="text-xs text-[#3f5949] flex items-start gap-2"
+                    >
                       <FiShield className="text-[#1b5e3f] shrink-0 mt-0.5" />
                       <span>{act.safetyNote}</span>
-                    </p>
+                    </motion.p>
 
-                    <div className="pt-4 border-t border-[#dce6dd] flex flex-wrap items-center justify-between gap-4">
-                      <span className="text-sm font-bold text-[#1b5e3f]">
-                        {act.priceNote}
-                      </span>
-                      <Link
-                        href="/visit#enquire"
-                        className="inline-flex items-center gap-2 bg-[#facc15] hover:bg-[#eab308] text-[#071a11] text-sm font-bold px-6 py-3 rounded-full transition-colors shadow-sm"
+                    <motion.div
+                      variants={activityLineReveal}
+                      custom={0.82}
+                      className="pt-4 border-t border-[#dce6dd] flex flex-wrap items-center justify-between gap-4"
+                    >
+                      <motion.span
+                        variants={activityChipReveal}
+                        custom={0.86}
+                        className="text-sm font-bold text-[#1b5e3f]"
                       >
-                        Enquire <FiArrowUpRight />
-                      </Link>
-                    </div>
-                  </div>
-                </MotionReveal>
-              </div>
+                        {act.priceNote}
+                      </motion.span>
+                      <motion.div
+                        variants={activityChipReveal}
+                        custom={0.92}
+                        whileHover={{
+                          scale: 1.05,
+                          y: -2,
+                          transition: {
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 20,
+                          },
+                        }}
+                        whileTap={{
+                          scale: 0.95,
+                          transition: {
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 20,
+                          },
+                        }}
+                      >
+                        <Link
+                          href="/visit#enquire"
+                          className="group inline-flex items-center gap-2 bg-[#facc15] hover:bg-[#eab308] text-[#071a11] text-sm font-bold px-6 py-3 rounded-full transition-colors shadow-sm"
+                        >
+                          Enquire{" "}
+                          <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </Link>
+                      </motion.div>
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
+              </motion.div>
             );
           })}
-        </div>
+        </AnimatePresence>
       </section>
 
       {/* Packages & Pricing */}
       <section id="packages" className="py-20 bg-[#071a11] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <MotionReveal className="text-center max-w-2xl mx-auto mb-12 space-y-3">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#facc15] bg-[#13442e] px-4 py-1.5 rounded-full">
               Packages &amp; Pricing
             </span>
@@ -151,13 +295,13 @@ export default function ExperiencesPage() {
               you know exactly what is covered. Confirm current MK rates with
               our team.
             </p>
-          </div>
+          </MotionReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PACKAGES.map((pkg, idx) => (
               <MotionReveal key={pkg.id} delay={idx * 0.1}>
                 <div
-                  className={`h-full rounded-3xl p-8 flex flex-col justify-between ${
+                  className={`h-full rounded-3xl p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 ${
                     pkg.highlighted
                       ? "bg-[#facc15] text-[#071a11] shadow-2xl"
                       : "bg-[#0c2b1d] text-white border border-white/10"
@@ -215,7 +359,7 @@ export default function ExperiencesPage() {
       {/* Events & Celebrations */}
       <section id="events" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <MotionReveal className="text-center max-w-2xl mx-auto mb-12 space-y-3">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#1b5e3f] bg-[#e6f0e8] px-4 py-1.5 rounded-full">
               Events &amp; Celebrations
             </span>
@@ -226,13 +370,13 @@ export default function ExperiencesPage() {
               Birthdays, family reunions, school trips, church outings, and
               corporate team-building in a scenic Lilongwe setting.
             </p>
-          </div>
+          </MotionReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {EVENT_PACKAGES.map((ev) => (
+            {EVENT_PACKAGES.map((ev, idx) => (
+              <MotionReveal key={ev.id} delay={idx * 0.08}>
               <div
-                key={ev.id}
-                className="bg-[#f8faf6] border border-[#e5ede6] rounded-3xl overflow-hidden flex flex-col justify-between"
+                className="h-full bg-[#f8faf6] border border-[#e5ede6] rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div>
                   <img
@@ -271,6 +415,7 @@ export default function ExperiencesPage() {
                   </Link>
                 </div>
               </div>
+              </MotionReveal>
             ))}
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowUpRight, FiCalendar, FiClock } from "react-icons/fi";
 import { PageHero } from "@/components/PageHero";
 import { MotionReveal } from "@/components/MotionReveal";
@@ -35,7 +36,7 @@ export default function EventsPage() {
       <section className="py-16 bg-[#f8faf6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Filter Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce6dd] pb-6">
+          <MotionReveal className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce6dd] pb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#1b5e3f]">
                 Events Board
@@ -47,9 +48,12 @@ export default function EventsPage() {
 
             <div className="flex flex-wrap gap-2">
               {EVENT_CATEGORIES.map((cat) => (
-                <button
+                <motion.button
                   key={cat}
                   type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 22 }}
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     activeCategory === cat
@@ -58,19 +62,24 @@ export default function EventsPage() {
                   }`}
                 >
                   {cat}
-                </button>
+                </motion.button>
               ))}
             </div>
-          </div>
+          </MotionReveal>
 
           {/* Editorial Event Cards (3-column compact grid) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredPosts.map((post, idx) => (
-              <MotionReveal key={post.id} delay={(idx % 3) * 0.08}>
-                <Link
-                  href={`/events/${post.id}`}
-                  className="group h-full bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+            <AnimatePresence mode="popLayout">
+              {filteredPosts.map((post, idx) => (
+                <MotionReveal
+                  key={post.id}
+                  layout
+                  delay={(idx % 3) * 0.08}
                 >
+                  <Link
+                    href={`/events/${post.id}`}
+                    className="group h-full bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  >
                   <div>
                     <div className="relative h-52 overflow-hidden">
                       <img
@@ -108,9 +117,10 @@ export default function EventsPage() {
                       Read Event Details <FiArrowUpRight className="w-4 h-4 text-[#1b5e3f]" />
                     </span>
                   </div>
-                </Link>
-              </MotionReveal>
-            ))}
+                  </Link>
+                </MotionReveal>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
       </section>
