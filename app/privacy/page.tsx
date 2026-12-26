@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/PageHero";
+import { MotionReveal } from "@/components/MotionReveal";
 
 const PRIVACY_SECTIONS = [
   {
@@ -34,18 +35,21 @@ export default function PrivacyPage() {
 
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {PRIVACY_SECTIONS.map((sec) => (
-            <div
+          {PRIVACY_SECTIONS.map((sec, idx) => (
+            <MotionReveal
               key={sec.title}
-              className="border-b border-[#e5ede6] pb-6 last:border-b-0 space-y-2"
+              delay={idx * 0.07}
+              className="border-b border-[#e5ede6] pb-6 last:border-b-0"
             >
-              <h2 className="text-lg font-extrabold text-[#071a11]">
-                {sec.title}
-              </h2>
-              <p className="text-sm text-[#3f5949] leading-relaxed">
-                {sec.body}
-              </p>
-            </div>
+              <div className="space-y-2">
+                <h2 className="text-lg font-extrabold text-[#071a11]">
+                  {sec.title}
+                </h2>
+                <p className="text-sm text-[#3f5949] leading-relaxed">
+                  {sec.body}
+                </p>
+              </div>
+            </MotionReveal>
           ))}
         </div>
       </section>

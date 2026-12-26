@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
-import { BottomCta } from "@/components/BottomCta";
 import { Footer } from "@/components/Footer";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -58,8 +58,8 @@ export default function RootLayout({
           <Navbar />
         </Suspense>
         <main className="flex-1">{children}</main>
-        <BottomCta />
         <Footer />
+        <ScrollToTop />
       </body>
     </html>
   );

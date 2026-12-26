@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   FiMapPin,
   FiClock,
@@ -136,7 +137,10 @@ export default function VisitContactPage() {
                 photos.
               </p>
               <div className="flex items-center gap-3 pt-1">
-                <a
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 20 }}
                   href={FARM_INFO.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -144,8 +148,11 @@ export default function VisitContactPage() {
                   className="w-11 h-11 rounded-full bg-[#0c2b1d] hover:bg-[#13442e] text-[#facc15] flex items-center justify-center transition-colors"
                 >
                   <FaInstagram className="w-5 h-5" />
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 20 }}
                   href={FARM_INFO.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -153,8 +160,11 @@ export default function VisitContactPage() {
                   className="w-11 h-11 rounded-full bg-[#0c2b1d] hover:bg-[#13442e] text-[#facc15] flex items-center justify-center transition-colors"
                 >
                   <FaFacebookF className="w-5 h-5" />
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 20 }}
                   href={FARM_INFO.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -162,7 +172,7 @@ export default function VisitContactPage() {
                   className="w-11 h-11 rounded-full bg-[#0c2b1d] hover:bg-[#13442e] text-[#facc15] flex items-center justify-center transition-colors"
                 >
                   <FaTiktok className="w-5 h-5" />
-                </a>
+                </motion.a>
               </div>
             </div>
           </MotionReveal>
@@ -181,9 +191,23 @@ export default function VisitContactPage() {
               event you&apos;re planning.
             </p>
 
+            <AnimatePresence mode="wait" initial={false}>
             {submitted ? (
-              <div className="bg-[#f1f5ed] border border-[#1b5e3f]/30 rounded-2xl p-8 text-center space-y-3">
-                <FiCheckCircle className="w-12 h-12 text-[#1b5e3f] mx-auto" />
+              <motion.div
+                key="success"
+                initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-[#f1f5ed] border border-[#1b5e3f]/30 rounded-2xl p-8 text-center space-y-3"
+              >
+                <motion.div
+                  initial={{ scale: 0.5, rotate: -12 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.08 }}
+                >
+                  <FiCheckCircle className="w-12 h-12 text-[#1b5e3f] mx-auto" />
+                </motion.div>
                 <h3 className="text-xl font-extrabold text-[#071a11]">
                   Enquiry Received!
                 </h3>
@@ -192,16 +216,27 @@ export default function VisitContactPage() {
                   review your visit or event details and get back to you
                   shortly.
                 </p>
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => setSubmitted(false)}
                   className="mt-4 inline-flex items-center justify-center bg-[#0c2b1d] text-white text-xs font-bold px-5 py-2.5 rounded-full cursor-pointer"
                 >
                   Send Another Enquiry
-                </button>
-              </div>
+                </motion.button>
+              </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <motion.form
+                key="form"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-5"
+              >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-xs font-bold text-[#071a11] uppercase tracking-wider mb-2">
@@ -222,9 +257,13 @@ export default function VisitContactPage() {
                       }`}
                     />
                     {errors.name && (
-                      <p className="mt-1.5 text-xs font-semibold text-red-600">
+                      <motion.p
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="mt-1.5 text-xs font-semibold text-red-600"
+                      >
                         {errors.name}
-                      </p>
+                      </motion.p>
                     )}
                   </div>
                   <div>
@@ -246,9 +285,13 @@ export default function VisitContactPage() {
                       }`}
                     />
                     {errors.phone && (
-                      <p className="mt-1.5 text-xs font-semibold text-red-600">
+                      <motion.p
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="mt-1.5 text-xs font-semibold text-red-600"
+                      >
                         {errors.phone}
-                      </p>
+                      </motion.p>
                     )}
                   </div>
                 </div>
@@ -295,9 +338,13 @@ export default function VisitContactPage() {
                       }`}
                     />
                     {errors.guests && (
-                      <p className="mt-1.5 text-xs font-semibold text-red-600">
+                      <motion.p
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="mt-1.5 text-xs font-semibold text-red-600"
+                      >
                         {errors.guests}
-                      </p>
+                      </motion.p>
                     )}
                   </div>
                 </div>
@@ -313,21 +360,31 @@ export default function VisitContactPage() {
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
+                  whileHover={{ scale: 1.01, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 22 }}
                   className="w-full bg-[#facc15] hover:bg-[#eab308] text-[#071a11] font-bold py-4 rounded-full shadow-sm transition-colors cursor-pointer"
                 >
                   Submit Enquiry
-                </button>
-              </form>
+                </motion.button>
+              </motion.form>
             )}
+            </AnimatePresence>
             </div>
           </MotionReveal>
         </div>
       </section>
 
       {/* Full-Width Edge-to-Edge Location Map Section */}
-      <section className="w-full h-[420px] border-t border-[#e5ede6]">
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full h-[420px] border-t border-[#e5ede6]"
+      >
         <iframe
           title="Nankhoma Urban Farm Location Map"
           src="https://www.google.com/maps?q=Nankhoma+Urban+Farm+Area+49+New+Shire+Lilongwe&output=embed"
@@ -335,7 +392,7 @@ export default function VisitContactPage() {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
-      </section>
+      </motion.section>
     </div>
   );
 }

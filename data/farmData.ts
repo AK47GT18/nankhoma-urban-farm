@@ -68,11 +68,11 @@ export const ACTIVITIES: Activity[] = [
     title: "Segway Riding",
     category: "Adventure",
     description:
-      "Guided or recreational Segway experiences along scenic farm trails—an exciting way for teens, adults, and groups to explore the grounds.",
+      "Guided or recreational Segway experiences along scenic farm trails, an exciting way for teens, adults, and groups to explore the grounds.",
     image: "/images/ridibg.jpg",
     ageRequirement: "10+ years (confirm weight/age limits)",
     duration: "20–45 mins per session",
-    priceNote: "Per person / session — confirm rate",
+    priceNote: "Per person / session, confirm rate",
     safetyNote: "Helmets & brief orientation provided before riding.",
     featured: true,
   },
@@ -85,7 +85,7 @@ export const ACTIVITIES: Activity[] = [
     image: "/images/tap.jpg",
     ageRequirement: "12+ years",
     duration: "1–2 hours",
-    priceNote: "Per person / group package — confirm rate",
+    priceNote: "Per person / group package, confirm rate",
     safetyNote: "Full protective masks and safety briefing mandatory.",
     featured: true,
   },
@@ -98,7 +98,7 @@ export const ACTIVITIES: Activity[] = [
     image: "/images/pool.jpg",
     ageRequirement: "All ages (children must be supervised)",
     duration: "Full-day or session access",
-    priceNote: "Adult / child rate — confirm at gate",
+    priceNote: "Adult / child rate, confirm at gate",
     safetyNote: "Adult supervision required for children; swimwear recommended.",
     featured: true,
   },
@@ -119,11 +119,11 @@ export const ACTIVITIES: Activity[] = [
     title: "Rabbit Feeding",
     category: "Farm & Animals",
     description:
-      "Interactive, gentle rabbit feeding sessions—a favorite hands-on experience for children and families visiting the farm.",
+      "Interactive, gentle rabbit feeding sessions, a favorite hands-on experience for children and families visiting the farm.",
     image: "/images/petting zoo.jpg",
     ageRequirement: "All ages (kid-friendly)",
     duration: "20–30 mins",
-    priceNote: "Per person / feeding session — confirm rate",
+    priceNote: "Per person / feeding session, confirm rate",
     safetyNote: "Gentle handling; follow staff guidance.",
     featured: true,
   },
@@ -132,11 +132,11 @@ export const ACTIVITIES: Activity[] = [
     title: "Bird Watching",
     category: "Farm & Animals",
     description:
-      "Observe local birdlife in a peaceful, green urban-farm environment—perfect for nature lovers, photographers, and quiet morning walks.",
+      "Observe local birdlife in a peaceful, green urban-farm environment, perfect for nature lovers, photographers, and quiet morning walks.",
     image: "/images/bird.jpg",
     ageRequirement: "All ages",
     duration: "45–90 mins",
-    priceNote: "Per person / guided tour — confirm rate",
+    priceNote: "Per person / guided tour, confirm rate",
     safetyNote: "Quiet observation recommended.",
   },
   {
@@ -160,7 +160,7 @@ export const ACTIVITIES: Activity[] = [
     image: "/images/photo.jpg",
     ageRequirement: "6+ years",
     duration: "45–60 mins",
-    priceNote: "Per person / session — confirm rate",
+    priceNote: "Per person / session, confirm rate",
     safetyNote: "Materials provided during scheduled sessions.",
   },
   {
@@ -235,9 +235,9 @@ export const EVENT_PACKAGES: EventPackage[] = [
       "Outdoor lawn bonding games",
       "Restaurant group catering options",
     ],
-    priceNote: "Custom corporate rates — enquire with group size",
+    priceNote: "Custom corporate rates; enquire with group size",
     image:
-      "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=80",
+      "/images/view.jpg",
   },
   {
     id: "birthdays",
@@ -249,9 +249,9 @@ export const EVENT_PACKAGES: EventPackage[] = [
       "Swimming pool & rabbit feeding",
       "Kids' meal packages from Restaurant",
     ],
-    priceNote: "Custom packages — enquire with preferred date",
+    priceNote: "Custom packages; enquire with preferred date",
     image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80",
+      "/images/images (1).jpg",
   },
   {
     id: "group-recreation",
@@ -265,7 +265,7 @@ export const EVENT_PACKAGES: EventPackage[] = [
     ],
     priceNote: "Tailored institutional & group pricing",
     image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+      "/images/images.jpg",
   },
   {
     id: "garden-celebrations",
@@ -279,7 +279,7 @@ export const EVENT_PACKAGES: EventPackage[] = [
     ],
     priceNote: "Custom venue & catering packages",
     image:
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80",
+      "/images/view1.jpg",
   },
 ];
 
@@ -310,7 +310,7 @@ export const RESTAURANT_MENU: MenuItem[] = [
     description: "Seasonal tropical fruit blends served chilled.",
     price: "MK 4,500",
     image:
-      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+      "/images/images (1).jpg",
     category: "Drinks & Refreshments",
   },
   {
@@ -318,7 +318,7 @@ export const RESTAURANT_MENU: MenuItem[] = [
     description: "Chilled sodas, bottled water, tea, and freshly brewed coffee.",
     price: "MK 2,000",
     image:
-      "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80",
+      "/images/bar.jpg",
     category: "Drinks & Refreshments",
   },
   {
@@ -326,7 +326,7 @@ export const RESTAURANT_MENU: MenuItem[] = [
     description: "Ice-cold lagers and craft beers served at the bar.",
     price: "MK 3,500",
     image:
-      "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80",
+      "/images/bar.jpg",
     category: "Bar & Alcohol",
   },
   {
@@ -334,7 +334,7 @@ export const RESTAURANT_MENU: MenuItem[] = [
     description: "Selection of chilled ciders, wines, and mixed spirits.",
     price: "MK 5,500",
     image:
-      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80",
+      "/images/bar.jpg",
     category: "Bar & Alcohol",
   },
 ];
@@ -345,114 +345,133 @@ export const GALLERY_ITEMS = [
     title: "Sunlit Swimming Pool",
     category: "Swimming Pool",
     image: "/images/pool.jpg",
+    orientation: "square",
   },
   {
     id: "g2",
     title: "Poolside Lounging & Fun",
     category: "Swimming Pool",
     image: "/images/pool1.jpg",
+    orientation: "landscape",
   },
   {
     id: "g3",
     title: "Weekend Pool Splash",
     category: "Swimming Pool",
     image: "/images/pool3.jpg",
+    orientation: "landscape",
   },
   {
     id: "g4",
     title: "Paintball & Group Action",
     category: "Adventure",
     image: "/images/tap.jpg",
+    orientation: "portrait",
   },
   {
     id: "g5",
     title: "Paintball Arena",
     category: "Adventure",
     image: "/images/tap1.jpg",
+    orientation: "square",
   },
   {
     id: "g6",
     title: "Segway Trail Riding",
     category: "Adventure",
     image: "/images/ridibg.jpg",
+    orientation: "portrait",
   },
   {
     id: "g7",
     title: "Lush Garden Walkways",
     category: "The Farm",
     image: "/images/view.jpg",
+    orientation: "portrait",
   },
   {
     id: "g8",
     title: "Scenic Farm Views",
     category: "The Farm",
     image: "/images/view1.jpg",
+    orientation: "landscape",
   },
   {
     id: "g9",
     title: "Outdoor Photo Spots",
     category: "The Farm",
     image: "/images/photo.jpg",
+    orientation: "portrait",
   },
   {
     id: "g10",
     title: "Rabbit Feeding & Petting Zoo",
     category: "Animals",
     image: "/images/petting zoo.jpg",
+    orientation: "portrait",
   },
   {
     id: "g11",
     title: "Bird Watching",
     category: "Animals",
     image: "/images/bird.jpg",
+    orientation: "landscape",
   },
   {
     id: "g12",
     title: "Wood-Fired Pizza",
     category: "Dining",
     image: "/images/pizza.jpg",
+    orientation: "landscape",
   },
   {
     id: "g13",
     title: "Bar & Refreshments",
     category: "Dining",
     image: "/images/bar.jpg",
+    orientation: "landscape",
   },
   {
     id: "g14",
     title: "Family Picnic Lawns",
     category: "Events",
     image: "/images/picnic.jpg",
+    orientation: "portrait",
   },
   {
     id: "g15",
     title: "Team Building & Celebrations",
     category: "Events",
     image: "/images/event.jpg",
+    orientation: "square",
   },
   {
     id: "g16",
     title: "Paintball Group Match",
     category: "Adventure",
     image: "/images/tap3.jpg",
+    orientation: "portrait",
   },
   {
     id: "g17",
     title: "Garden Sunset View",
     category: "The Farm",
     image: "/images/view3.jpg",
+    orientation: "portrait",
   },
   {
     id: "g18",
     title: "Crispy Chicken & Chips",
     category: "Dining",
     image: "/images/pizza1.jpg",
+    orientation: "square",
   },
   {
     id: "g19",
     title: "Farmyard & Nature",
     category: "Animals",
     image: "/images/foam.jpg",
+    orientation: "portrait",
   },
 ];
 
@@ -476,7 +495,7 @@ export const EVENT_POSTS: EventPost[] = [
     summary:
       "Bring the whole family for swimming, rabbit feeding, lawn games, and freshly grilled platters from our restaurant.",
     image:
-      "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=80",
+      "/images/pool1.jpg",
   },
   {
     id: "paintball-segway-challenge",
@@ -487,7 +506,7 @@ export const EVENT_POSTS: EventPost[] = [
     summary:
       "Boost team spirit with competitive paintball matches, guided Segway trails, and group catering packages.",
     image:
-      "https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=1000&q=80",
+      "/images/ridibg.jpg",
   },
   {
     id: "sunday-garden-grill",
@@ -498,7 +517,7 @@ export const EVENT_POSTS: EventPost[] = [
     summary:
       "Unwind in our scenic gardens with wood-fired pizza, crispy chicken & chips, chilled drinks, and relaxed weekend vibes.",
     image:
-      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80",
+      "/images/bar.jpg",
   },
   {
     id: "kids-birthday-bash",
@@ -509,7 +528,7 @@ export const EVENT_POSTS: EventPost[] = [
     summary:
       "Celebrate with shaded party lawns, rabbit feeding, creative sculpting, and kid-friendly meal platters.",
     image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80",
+      "/images/view1.jpg",
   },
 ];
 

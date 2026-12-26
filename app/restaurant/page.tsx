@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { PageHero } from "@/components/PageHero";
 import { MotionReveal } from "@/components/MotionReveal";
 import { RESTAURANT_MENU } from "@/data/farmData";
@@ -33,7 +34,7 @@ export default function RestaurantPage() {
       <section className="py-16 bg-[#f8faf6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Category Filter Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce6dd] pb-6">
+          <MotionReveal className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce6dd] pb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#1b5e3f]">
                 Our Menu
@@ -44,9 +45,12 @@ export default function RestaurantPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               {MENU_CATEGORIES.map((cat) => (
-                <button
+                <motion.button
                   key={cat}
                   type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 22 }}
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     activeCategory === cat
@@ -55,16 +59,21 @@ export default function RestaurantPage() {
                   }`}
                 >
                   {cat}
-                </button>
+                </motion.button>
               ))}
             </div>
-          </div>
+          </MotionReveal>
 
           {/* Refined Menu Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredItems.map((item, idx) => (
-              <MotionReveal key={item.name} delay={(idx % 3) * 0.08}>
-                <div className="group h-full bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <AnimatePresence mode="popLayout">
+              {filteredItems.map((item, idx) => (
+                <MotionReveal
+                  key={item.name}
+                  layout
+                  delay={(idx % 3) * 0.08}
+                >
+                  <div className="group h-full bg-white rounded-2xl overflow-hidden border border-[#e5ede6] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                   <div>
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <img
@@ -93,8 +102,9 @@ export default function RestaurantPage() {
                     </span>
                   </div>
                 </div>
-              </MotionReveal>
-            ))}
+                </MotionReveal>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
       </section>
